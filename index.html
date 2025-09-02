@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Invite for Cheby</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+  body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+    color: white;
+  }
+
+  /* Background image */
+  body {
+    background: url('https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.instagram.com%2Fblanketsandwinekla%2F&psig=AOvVaw3VUQWfhKGVGwdeUuN84gm1&ust=1756937580024000&source=images&cd=vfe&opi=89978449&ved=0CBUQjRxqFwoTCJj_-oyPu48DFQAAAAAdAAAAABAE') no-repeat center center/cover;
+    position: relative;
+  }
+
+  /* Moving gradient overlay */
+  .gradient-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(270deg, rgba(255,0,150,0.4), rgba(0,229,255,0.4), rgba(255,255,0,0.4));
+    background-size: 600% 600%;
+    animation: gradientMove 20s ease infinite;
+    z-index: 0;
+  }
+
+  @keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Centered content box */
+  .content {
+    position: relative;
+    z-index: 1;
+    max-width: 90%;
+    width: 600px;
+    margin: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.5);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(255,255,255,0.6);
+    text-align: center;
+    animation: fadeIn 2s ease;
+  }
+
+  /* Glowing text */
+  h1, h2, p {
+    text-shadow: 0 0 10px rgba(255,255,255,0.8),
+                 0 0 20px rgba(255,0,150,0.6),
+                 0 0 30px rgba(0,229,255,0.6);
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: linear-gradient(45deg, #ff00cc, #3333ff);
+    color: white;
+    transition: transform 0.2s;
+  }
+
+  button:hover {
+    transform: scale(1.05);
+  }
+
+  /* Fade-in animation for Continue button */
+  #continueBtn {
+    opacity: 0;
+    animation: fadeInButton 2s ease forwards;
+    animation-delay: 15s; /* starts after 15 seconds */
+  }
+
+  @keyframes fadeInButton {
+    to { opacity: 1; }
+  }
+
+  #page2 { display: none; }
+
+  /* No button styling + wiggle animation */
+  #noBtn {
+    position: relative;
+    background: linear-gradient(45deg, #ff4b1f, #ff9068);
+    animation: wiggle 1s infinite;
+  }
+
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(3deg); }
+    75% { transform: rotate(-3deg); }
+  }
+
+  /* Mobile adjustments */
+  @media (max-width: 600px) {
+    .content {
+      padding: 15px;
+    }
+    button {
+      font-size: 16px;
+      padding: 10px 20px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Gradient overlay -->
+<div class="gradient-overlay"></div>
+
+<!-- Background music -->
+<audio id="bgMusic" loop>
+  <source src="C:\Users\matth_4ca\Downloads\www.courtwize.co.za - Tems - Me U (Official Video) (320 KBps).mp3" type="audio/mpeg">
+</audio>
+
+<!-- Page 1 -->
+<div id="page1" class="content">
+  <h1>Heyy youuu😊</h1>
+  <p>You have this way of making any space feel lighter✨....your laugh, your energy, your whole vibe👌....oohh kidogo nisahau smile😏...It’s honestly a gift, and trust me I’m lucky to just even to know you and get to the point of knowing you this much😌...don't smile too much it might end kabla I've seen it in person😭.</p>
+  <p>Life’s just more fun with you in it😤...I bet your friends can have a say on this and I’ve been meaning to say that out loud actually😌.</p>
+  <button id="continueBtn">Continue💕</button>
+</div>
+
+<!-- Page 2 -->
+<div id="page2" class="content">
+  <h2>So…👉👈🤭😂 Cheby, about B&W I never thought tungefika🤗 hapa but yeesss its me asking...😁🎶</h2>
+  <p>I’d love for you to join me for that night more like enjoy each other's vibes💫✨...will you?🌹</p>
+
+  <!-- Formspree form -->
+  <form id="yesForm">
+    <input type="hidden" name="message" value="Cheby clicked YES to Blankets & Wine invite">
+    <button type="submit" id="yesBtn">Yes!</button>
+  </form>
+
+  <button id="noBtn">No</button>
+</div>
+
+<script>
+  // Move to page 2 and start music
+  document.getElementById('continueBtn').onclick = () => {
+    document.getElementById('page1').style.display = 'none';
+    document.getElementById('page2').style.display = 'block';
+    document.getElementById('bgMusic').play();
+  };
+
+  // No button mischief (works on mobile tap too)
+  const noBtn = document.getElementById('noBtn');
+  function moveNoBtn() {
+    noBtn.style.position = 'absolute';
+    noBtn.style.top = Math.random() * (window.innerHeight - 50) + 'px';
+    noBtn.style.left = Math.random() * (window.innerWidth - 100) + 'px';
+  }
+  noBtn.addEventListener('mouseover', moveNoBtn);
+  noBtn.addEventListener('touchstart', moveNoBtn);
+
+  // Yes button form submission + fun message
+  document.getElementById('yesForm').addEventListener('submit', function(e) {
+    e.preventDefault(); // stop normal form submit
+
+    // Send to Formspree
+    fetch("https://formspree.io/f/xpwjywow", {
+      method: "POST",
+      body: new FormData(this),
+      headers: { 'Accept': 'application/json' }
+    }).catch(err => {
+      console.error("Formspree error:", err);
+    });
+
+    // Instantly show the Yay! message
+    document.getElementById('page2').innerHTML =
+      "<h2>Aaaahhhh🤭kumbe you were to say yess!!😁</h2><p>I'll see you then Can't wait💖</p>";
+  });
+</script>
+
+</body>
+</html>
